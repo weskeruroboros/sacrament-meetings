@@ -1,7 +1,13 @@
-﻿import Link from 'next/link';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
 import { getMeetingByDate } from '@/lib/meetings-db';
+
+export const metadata: Metadata = {
+  title: "Current Week's Meeting",
+  description: "View or jump directly to this week's sacrament meeting program, hymns, and speakers.",
+};
 
 export default async function CurrentMeetingPage() {
   await connection();

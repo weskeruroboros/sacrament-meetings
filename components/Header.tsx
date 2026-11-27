@@ -4,6 +4,10 @@ import { Suspense, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import NavLinks from './NavLinks';
 
+interface HeaderProps {
+  isSignedIn?: boolean;
+}
+
 const emptySubscribe = () => () => {};
 
 function formatCurrentDate(): string {
@@ -15,7 +19,7 @@ function formatCurrentDate(): string {
   });
 }
 
-export default function Header() {
+export default function Header({ isSignedIn = false }: HeaderProps) {
   const dateString = useSyncExternalStore(
     emptySubscribe,
     formatCurrentDate,
@@ -34,7 +38,7 @@ export default function Header() {
           )}
         </div>
         <Suspense fallback={<div className="text-sm text-blue-200">Loading...</div>}>
-          <NavLinks />
+          <NavLinks isSignedIn={isSignedIn} />
         </Suspense>
       </div>
     </header>
